@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdeyaFuse — Igniting STEM Discovery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:    #E8622A;
+      --orange-lt: #F4845A;
+      --orange-bg: #FDF1EB;
+      --blue:      #1F72B8;
+      --blue-dk:   #13345C;
+      --blue-lt:   #5BA3D9;
+      --blue-bg:   #EBF4FB;
+      --white:     #FFFFFF;
+      --off:       #F6F8FB;
+      --text:      #1A2A3A;
+      --muted:     #6B7C93;
+      --border:    #DDE6F0;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--blue-dk);
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem; font-weight: 700; letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .nav-logo .o { color: var(--orange); }
+    .nav-logo .b { color: var(--white); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.78); font-size: 0.92rem; font-weight: 500;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--orange); color: var(--white) !important;
+      padding: 8px 20px; border-radius: 8px; font-weight: 700 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--orange-lt) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dk) 0%, var(--blue) 60%, #2A8AD4 100%);
+      color: var(--white);
+      padding: 100px 40px 80px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 420px; height: 420px; border-radius: 50%;
+      background: rgba(232, 98, 42, 0.12);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(232,98,42,0.22);
+      border: 1px solid rgba(232,98,42,0.45);
+      color: #FFB48A;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 24px; position: relative; z-index: 1;
+    }
+    .hero h1 .accent { color: var(--orange); }
+    .hero-sub {
+      font-size: 1.2rem; color: rgba(255,255,255,0.82);
+      max-width: 580px; margin: 0 auto 44px;
+      line-height: 1.7; position: relative; z-index: 1;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .btn-primary {
+      background: var(--orange); color: var(--white);
+      padding: 14px 32px; border-radius: 10px;
+      font-size: 1rem; font-weight: 700; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--orange-lt); transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.1); color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      padding: 14px 32px; border-radius: 10px;
+      font-size: 1rem; font-weight: 600; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+    /* hero stats bar */
+    .hero-stats {
+      display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+      margin-top: 64px; padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      position: relative; z-index: 1;
+    }
+    .hero-stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-val span { color: var(--orange); }
+    .hero-stat-label { font-size: 0.88rem; color: rgba(255,255,255,0.6); margin-top: 6px; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 88px 40px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 700; color: var(--blue-dk);
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 560px; line-height: 1.7;
+    }
+    .section-header { margin-bottom: 52px; }
+
+    /* ── WHAT WE DO ── */
+    .what { background: var(--off); }
+    .pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .pillar {
+      background: var(--white); border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-top: 5px solid var(--blue);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pillar:nth-child(2) { border-top-color: var(--orange); }
+    .pillar:nth-child(3) { border-top-color: var(--blue-lt); }
+    .pillar:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+    .pillar-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 20px;
+      background: var(--blue-bg);
+    }
+    .pillar:nth-child(2) .pillar-icon { background: var(--orange-bg); }
+    .pillar:nth-child(3) .pillar-icon { background: #EBF6F3; }
+    .pillar h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.18rem; font-weight: 700;
+      color: var(--blue-dk); margin-bottom: 10px;
+    }
+    .pillar p { font-size: 0.97rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── STEM VIZ APP FEATURE ── */
+    .feature { background: var(--white); }
+    .feature-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .feature-badge {
+      display: inline-block;
+      background: var(--orange-bg); color: var(--orange);
+      border: 1px solid rgba(232,98,42,0.3);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .feature-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--blue-dk); line-height: 1.2; margin-bottom: 18px;
+    }
+    .feature-desc {
+      font-size: 1rem; color: var(--muted); line-height: 1.75; margin-bottom: 28px;
+    }
+    .feature-list { list-style: none; margin-bottom: 36px; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.97rem; color: var(--text); margin-bottom: 14px;
+    }
+    .feature-list li::before {
+      content: '✓';
+      min-width: 22px; height: 22px;
+      background: var(--blue-bg); color: var(--blue);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 800; margin-top: 1px;
+    }
+    .app-mockup {
+      background: linear-gradient(135deg, var(--blue-dk), var(--blue));
+      border-radius: 20px; padding: 32px;
+      box-shadow: 0 20px 60px rgba(19,52,92,0.28);
+      position: relative; overflow: hidden;
+    }
+    .app-mockup::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(232,98,42,0.15);
+    }
+    .mockup-bar {
+      display: flex; gap: 7px; margin-bottom: 20px;
+    }
+    .mockup-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+    }
+    .mockup-dot:nth-child(1) { background: #FF5F57; }
+    .mockup-dot:nth-child(2) { background: #FEBC2E; }
+    .mockup-dot:nth-child(3) { background: #28C840; }
+    .mockup-title {
+      color: rgba(255,255,255,0.5); font-size: 0.78rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 24px; font-weight: 600;
+    }
+    .mockup-chart {
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 20px;
+      margin-bottom: 16px;
+    }
+    .chart-bars {
+      display: flex; align-items: flex-end; gap: 10px; height: 90px;
+    }
+    .chart-bar {
+      flex: 1; border-radius: 6px 6px 0 0;
+      background: linear-gradient(to top, var(--blue-lt), #7EC8F0);
+    }
+    .chart-bar.accent {
+      background: linear-gradient(to top, var(--orange), var(--orange-lt));
+    }
+    .mockup-chips {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+    }
+    .mockup-chip {
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7);
+      border-radius: 20px; padding: 5px 12px; font-size: 0.78rem; font-weight: 500;
+    }
+    .mockup-chip.active {
+      background: var(--orange); color: white;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--off); }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(to right, var(--blue), var(--orange));
+      z-index: 0;
+    }
+    .step { text-align: center; padding: 0 20px; position: relative; z-index: 1; }
+    .step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--blue);
+      box-shadow: 0 4px 16px rgba(31,114,184,0.18);
+    }
+    .step:nth-child(4) .step-num { border-color: var(--orange); color: var(--orange); }
+    .step h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--blue-dk);
+      margin-bottom: 10px;
+    }
+    .step p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── DATASETS ── */
+    .datasets { background: var(--white); }
+    .dataset-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .dataset-card {
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 24px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .dataset-card:hover {
+      border-color: var(--blue); box-shadow: 0 4px 20px rgba(31,114,184,0.1);
+    }
+    .dataset-emoji { font-size: 2rem; margin-bottom: 12px; }
+    .dataset-name {
+      font-weight: 700; color: var(--blue-dk); font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+    .dataset-tag {
+      font-size: 0.8rem; color: var(--orange); font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .dataset-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue-dk) 0%, var(--blue) 100%);
+      text-align: center; padding: 88px 40px;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(232,98,42,0.12);
+    }
+    .cta-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 18px; position: relative; z-index: 1;
+    }
+    .cta-section h2 span { color: var(--orange); }
+    .cta-section p {
+      font-size: 1.1rem; color: rgba(255,255,255,0.75);
+      max-width: 520px; margin: 0 auto 40px;
+      line-height: 1.7; position: relative; z-index: 1;
+    }
+    .cta-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .btn-white {
+      background: var(--white); color: var(--blue-dk);
+      padding: 14px 32px; border-radius: 10px;
+      font-size: 1rem; font-weight: 700; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue-dk); color: rgba(255,255,255,0.55);
+      padding: 40px; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .footer-logo .o { color: var(--orange); }
+    .footer-logo .b { color: var(--white); }
+    footer p { font-size: 0.88rem; line-height: 1.7; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 64px 20px; }
+      .pillars { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; gap: 40px; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .steps::before { display: none; }
+      .dataset-grid { grid-template-columns: 1fr; }
+      .hero { padding: 72px 20px 60px; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo"><span class="o">ideya</span><span class="b">fuse</span></a>
+    <ul class="nav-links">
+      <li><a href="#what">What We Do</a></li>
+      <li><a href="#app">STEM Viz App</a></li>
+      <li><a href="#datasets">Datasets</a></li>
+      <li><a href="#app" class="nav-cta">Launch App →</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">STEM Education Tools</div>
+    <h1>
+      Where <span class="accent">Ideas</span> Fuse<br>with Discovery
+    </h1>
+    <p class="hero-sub">
+      IdeyaFuse builds interactive tools that help students explore real scientific data, ask better questions, and think like researchers.
+    </p>
+    <div class="hero-btns">
+      <a href="#app" class="btn-primary">Explore the STEM Viz App →</a>
+      <a href="#what" class="btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">9<span>+</span></div>
+        <div class="hero-stat-label">Real Datasets</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">6<span>+</span></div>
+        <div class="hero-stat-label">Chart Types</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">100<span>%</span></div>
+        <div class="hero-stat-label">Free to Use</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">0<span> setup</span></div>
+        <div class="hero-stat-label">Runs in Browser</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="what" id="what">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Our Mission</div>
+        <h2 class="section-title">STEM learning that actually<br>feels like discovery</h2>
+        <p class="section-sub">We believe the best way to learn science is to do science — with real data, real questions, and tools that get out of the way.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🔬</div>
+          <h3>Real Scientific Data</h3>
+          <p>Every dataset comes from actual research — lab assays, ecological studies, atmospheric measurements. Students work with the same data scientists do.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📊</div>
+          <h3>Visual Exploration</h3>
+          <p>Interactive charts that respond to student choices in real time. No code required — just curiosity and a willingness to ask "what if?"</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">💡</div>
+          <h3>Guided Inquiry</h3>
+          <p>Built-in prompts and interpretations help students move from "I made a chart" to "I understand what this pattern means."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEM VIZ APP FEATURE -->
+  <section class="feature" id="app">
+    <div class="container">
+      <div class="feature-grid">
+        <div>
+          <div class="feature-badge">Featured Tool</div>
+          <h2 class="feature-title">IdeyaFuse STEM<br>Data Visualization App</h2>
+          <p class="feature-desc">
+            A fully interactive data exploration tool designed for high school students. Choose a dataset, pick a chart type, and start discovering patterns in real scientific data — all in your browser.
+          </p>
+          <ul class="feature-list">
+            <li>9 real datasets spanning biology, chemistry, ecology, and physics</li>
+            <li>6 chart types with guided explanations of when to use each</li>
+            <li>Instant AI-powered chart interpretation to guide thinking</li>
+            <li>Suggested chart pairings for every dataset</li>
+            <li>Zero installation — runs entirely in the browser</li>
+          </ul>
+          <a href="#" class="btn-primary">Launch the App →</a>
+        </div>
+        <div class="app-mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+          </div>
+          <div class="mockup-title">IdeyaFuse STEM Viz App</div>
+          <div class="mockup-chart">
+            <div style="font-size:0.78rem; color:rgba(255,255,255,0.5); margin-bottom:12px; font-weight:600;">Scatter Plot — Periodic Elements</div>
+            <div class="chart-bars">
+              <div class="chart-bar" style="height:40%"></div>
+              <div class="chart-bar" style="height:65%"></div>
+              <div class="chart-bar accent" style="height:55%"></div>
+              <div class="chart-bar" style="height:80%"></div>
+              <div class="chart-bar accent" style="height:45%"></div>
+              <div class="chart-bar" style="height:90%"></div>
+              <div class="chart-bar" style="height:70%"></div>
+              <div class="chart-bar accent" style="height:60%"></div>
+              <div class="chart-bar" style="height:35%"></div>
+              <div class="chart-bar" style="height:75%"></div>
+            </div>
+          </div>
+          <div style="font-size:0.78rem; color:rgba(255,255,255,0.45); margin-bottom:12px;">Dataset</div>
+          <div class="mockup-chips">
+            <div class="mockup-chip active">Periodic Elements</div>
+            <div class="mockup-chip">Chick Growth</div>
+            <div class="mockup-chip">CO₂ Levels</div>
+            <div class="mockup-chip">+ 6 more</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="container">
+      <div class="section-header" style="text-align:center;">
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-title">From data to insight in four steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Pick a Dataset</h4>
+          <p>Choose from 9 real scientific datasets, each with a plain-language description of what the data is and where it came from.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Choose a Chart Type</h4>
+          <p>The app suggests the best chart types for your dataset and explains why each one works for the question you're asking.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Explore the Pattern</h4>
+          <p>Adjust variables, add color groupings, and toggle a trend line to dig deeper into the data and spot what stands out.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Interpret & Reflect</h4>
+          <p>Get an AI-powered interpretation of your chart and use the reflection prompts to turn observations into real scientific thinking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATASETS -->
+  <section class="datasets" id="datasets">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Available Datasets</div>
+        <h2 class="section-title">Real data from real science</h2>
+        <p class="section-sub">Every dataset is drawn from actual research or real-world measurements — no made-up numbers.</p>
+      </div>
+      <div class="dataset-grid">
+        <div class="dataset-card">
+          <div class="dataset-emoji">⚗️</div>
+          <div class="dataset-name">Periodic Elements</div>
+          <div class="dataset-tag">Chemistry</div>
+          <div class="dataset-desc">Properties of 118 elements — atomic mass, density, melting point, and element family.</div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-emoji">🐣</div>
+          <div class="dataset-name">Chick Growth</div>
+          <div class="dataset-tag">Biology</div>
+          <div class="dataset-desc">Weight gain of chicks over 21 days across four different protein diets.</div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-emoji">🧪</div>
+          <div class="dataset-name">DNase Assay</div>
+          <div class="dataset-tag">Biochemistry</div>
+          <div class="dataset-desc">Real ELISA lab data measuring optical density vs. protein concentration across 11 runs.</div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-emoji">🌿</div>
+          <div class="dataset-name">CO₂ Experiment</div>
+          <div class="dataset-tag">Environmental Science</div>
+          <div class="dataset-desc">Plant uptake of CO₂ at different concentrations and light conditions.</div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-emoji">🌤</div>
+          <div class="dataset-name">NYC Weather</div>
+          <div class="dataset-tag">Earth Science</div>
+          <div class="dataset-desc">Daily temperature, wind, and solar radiation readings across New York City.</div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-emoji">🦋</div>
+          <div class="dataset-name">Iris Flowers</div>
+          <div class="dataset-tag">Botany / Data Science</div>
+          <div class="dataset-desc">The classic dataset: petal and sepal measurements across three iris species.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to <span>explore</span> real data?</h2>
+    <p>The IdeyaFuse STEM Visualization App is free, runs in your browser, and takes less than a minute to get started.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-white">Launch the App →</a>
+      <a href="#what" class="btn-ghost">Learn More</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span class="o">ideya</span><span class="b">fuse</span></div>
+    <p>Building tools that make STEM discovery accessible to every student.<br>
+    © 2026 IdeyaFuse. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
